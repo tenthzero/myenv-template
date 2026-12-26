@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows-check:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sanitize scan
+        shell: pwsh
+        run: ./scripts/sanitize-check.ps1
+
+      - name: Env check (quick)
+        shell: pwsh
+        run: ./scripts/env-check.ps1 -Quick
+
+      - name: Env check (json)
+        shell: pwsh
+        run: |
+          $json = ./scripts/env-check.ps1 -Quick -Json | Out-String
+          $json | ConvertFrom-Json | Out-Null
+
+      - name: Audit pack smoke test
+        shell: pwsh
+        run: ./scripts/make-audit-pack.ps1

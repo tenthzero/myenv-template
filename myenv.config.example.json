@@ -1,0 +1,22 @@
+{
+  "stale_days": 30,
+  "cert_warn_days": 14,
+  "site_watch": [
+    {
+      "name": "example",
+      "host": "example.com",
+      "port": 443
+    }
+  ],
+  "command_checks": [
+    { "name": "scoop", "args": ["--version"] },
+    { "name": "node", "args": ["--version"] },
+    { "name": "npm", "args": ["--version"] },
+    { "name": "git", "args": ["--version"] },
+    { "name": "gh", "args": ["--version"] },
+    { "name": "rg", "args": ["--version"] },
+    { "name": "py", "args": ["-3.12", "-V"] }
+  ],
+  "extra_paths": [],
+  "notes": "复制为 myenv.config.json 后按需填写；不要写凭据。command_checks/extra_paths 可选，不填则使用 env-check 默认值。"
+}
