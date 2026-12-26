@@ -1,0 +1,73 @@
+﻿# Secrets / private
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+*.env
+.env.*
+myenv.config.json
+*.secret
+*secret*.json
+*secret*.txt
+*secret*.env
+*secret*.conf
+*secret*.yml
+*secret*.yaml
+*secret*.toml
+*secret*.ini
+*token*.json
+*token*.txt
+*token*.env
+*token*.conf
+*token*.yml
+*token*.yaml
+*token*.toml
+*token*.ini
+*password*.json
+*password*.txt
+*password*.env
+*password*.conf
+*password*.yml
+*password*.yaml
+*password*.toml
+*password*.ini
+*credential*.json
+*credential*.txt
+*credential*.env
+*credential*.conf
+*credential*.yml
+*credential*.yaml
+*credential*.toml
+*credential*.ini
+*.kdbx
+*.keystore
+*.jks
+auth.json
+cookies*
+local.private.md
+notes/private*
+
+# OS / temp
+Thumbs.db
+.DS_Store
+Desktop.ini
+*.tmp
+*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Review/audit artifacts (local only; may contain machine paths/details)
+reviews/*
+!reviews/README.md
+!reviews/.gitkeep
+
+# Automated inventory exports (local only; contain machine snapshots)
+exports/*
+!exports/.gitkeep
+
+# Private local proposal drafts (contain real machine/person context)
+# (none by default; keep private material under reviews/private/)

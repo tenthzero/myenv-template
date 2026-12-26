@@ -1,0 +1,13 @@
+#!/bin/sh
+# Local pre-commit: scan staged files for likely secrets.
+# Install/ensure: git config core.hooksPath .githooks
+if command -v pwsh >/dev/null 2>&1; then
+  pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/sanitize-check.ps1 -Staged
+  exit $?
+fi
+if command -v powershell >/dev/null 2>&1; then
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sanitize-check.ps1 -Staged
+  exit $?
+fi
+echo "SECRET_SCAN_SKIPPED: PowerShell not found" >&2
+exit 1
